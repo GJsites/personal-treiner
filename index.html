@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pedro Paulo | Personal Trainer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080A0F;color:#F0F4FF;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+.hdr{position:sticky;top:0;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px;background:rgba(8,10,15,0.97);border-bottom:1px solid #1E2A3A}
+.logo{font-size:1.5rem;font-weight:700;letter-spacing:.05em}.logo span{color:#1A6BFF}
+.nav{display:flex;gap:1.5rem;align-items:center}
+.nav a{font-size:.8rem;color:#7A8AA0;text-transform:uppercase;letter-spacing:.08em}
+.nav a:hover{color:#F0F4FF}
+.nav .cta{background:#1A6BFF;color:#F0F4FF!important;padding:.45rem 1.1rem;border-radius:4px}
+
+.hero{min-height:90vh;display:flex;align-items:center;padding:80px 5% 60px;background:linear-gradient(135deg,#080A0F 55%,#0D1825 100%);position:relative;overflow:hidden}
+.hero-line{position:absolute;right:0;top:0;bottom:0;width:45%;background:#111720;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.hero-c{position:relative;z-index:2;max-width:560px}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #1A6BFF;background:#1A6BFF18;color:#4D8FFF;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:100px;margin-bottom:1.2rem}
+.dot{width:6px;height:6px;border-radius:50%;background:#1A6BFF;display:inline-block;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1{font-size:clamp(3rem,7vw,5.5rem);line-height:.95;font-weight:900;margin-bottom:1.2rem}
+h1 em{color:#1A6BFF;font-style:normal}
+.sub{font-size:.95rem;color:#7A8AA0;line-height:1.7;margin-bottom:2rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn-p{background:#1A6BFF;color:#F0F4FF;padding:.85rem 1.8rem;border-radius:4px;font-size:.85rem;font-weight:700;text-transform:uppercase;cursor:pointer;border:none}
+.btn-p:hover{background:#4D8FFF}
+.btn-g{border:1px solid #1E2A3A;color:#F0F4FF;padding:.85rem 1.8rem;border-radius:4px;font-size:.85rem;font-weight:700;text-transform:uppercase;background:transparent;cursor:pointer}
+.btn-g:hover{border-color:#1A6BFF}
+.stats{display:flex;gap:2rem;margin-top:2.5rem}
+.sn{font-size:1.9rem;font-weight:900;color:#F0F4FF}.sn span{color:#1A6BFF}
+.sl{font-size:.72rem;color:#7A8AA0;text-transform:uppercase;letter-spacing:.08em}
+
+section{padding:80px 5%}
+.stag{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#1A6BFF;margin-bottom:.6rem}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1;margin-bottom:1rem}
+.sdesc{font-size:.9rem;color:#7A8AA0;line-height:1.7;max-width:500px}
+
+#sobre{background:#0D1117}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin-top:3rem}
+.simg{aspect-ratio:3/4;background:linear-gradient(160deg,#1A3050,#0D1520);border-radius:6px;border:1px solid #1E2A3A;display:flex;align-items:center;justify-content:center;font-size:6rem;position:relative}
+.sbadge{position:absolute;bottom:-14px;right:-14px;background:#1A6BFF;padding:1rem 1.2rem;border-radius:4px;text-align:center;color:#fff}
+.sbadge b{font-size:1.8rem;font-weight:900;display:block}
+.sbadge small{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em}
+.sbio{color:#7A8AA0;line-height:1.8;font-size:.9rem;margin-bottom:1rem}
+.creds{margin-top:1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.cred{display:flex;align-items:center;gap:10px;font-size:.85rem;color:#7A8AA0}
+.cred::before{content:'';width:7px;height:7px;border-radius:50%;background:#1A6BFF;flex-shrink:0}
+
+#servicos{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem;text-align:left}
+.card{background:#111720;border:1px solid #1E2A3A;border-radius:8px;padding:2rem 1.6rem;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:#1A6BFF}
+.ci{font-size:1.8rem;margin-bottom:1.2rem;display:block}
+.card h3{font-size:1.1rem;font-weight:700;margin-bottom:.6rem}
+.card p{font-size:.85rem;color:#7A8AA0;line-height:1.7}
+.price{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid #1E2A3A;font-size:1.4rem;font-weight:700;color:#1A6BFF}
+.price small{font-size:.72rem;color:#7A8AA0;font-weight:400}
+
+#resultados{background:#0D1117}
+.depos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.depo{background:#111720;border:1px solid #1E2A3A;border-radius:8px;padding:1.6rem;transition:transform .3s,border-color .3s}
+.depo:hover{transform:translateY(-4px);border-color:#1A6BFF}
+.stars{color:#FFD700;font-size:.85rem;letter-spacing:2px;margin-bottom:.8rem}
+.dt{font-size:.85rem;color:#7A8AA0;line-height:1.7;font-style:italic;margin-bottom:1.2rem}
+.da{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;background:#1A6BFF22;border:1.5px solid #1A6BFF;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.dn{font-size:.85rem;font-weight:700}
+.dd{font-size:.75rem;color:#7A8AA0}
+.rbar{display:flex;gap:2.5rem;justify-content:center;margin-top:3rem;padding:2rem;background:#111720;border:1px solid #1E2A3A;border-radius:8px;flex-wrap:wrap}
+.ri{text-align:center}
+.rn{font-size:2.8rem;font-weight:900;color:#1A6BFF;line-height:1}
+.rl{font-size:.72rem;color:#7A8AA0;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+
+.cg{display:grid;grid-template-columns:1fr 1.3fr;gap:5%;margin-top:3rem;align-items:start}
+.ci2 h3{font-size:1.1rem;font-weight:700;margin-bottom:.8rem}
+.ci2 p{font-size:.88rem;color:#7A8AA0;line-height:1.7;margin-bottom:1.5rem}
+.clinks{display:flex;flex-direction:column;gap:.8rem}
+.cl{display:flex;align-items:center;gap:12px;font-size:.85rem;color:#7A8AA0}
+.cl .ic{width:38px;height:38px;background:#111720;border:1px solid #1E2A3A;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.wabtn{display:inline-flex;align-items:center;gap:10px;background:#128C7E;color:#fff;padding:.9rem 1.3rem;border-radius:8px;font-weight:700;font-size:.88rem;margin-top:1.8rem;cursor:pointer;border:none}
+.wabtn:hover{background:#075E54}
+.form{background:#111720;border:1px solid #1E2A3A;border-radius:8px;padding:2rem}
+.form h3{font-size:1.1rem;font-weight:700;margin-bottom:1.2rem}
+.fg{margin-bottom:1rem}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7A8AA0;margin-bottom:.4rem}
+input,textarea,select{width:100%;background:#080A0F;border:1px solid #1E2A3A;border-radius:4px;padding:.75rem .9rem;color:#F0F4FF;font-family:Arial,sans-serif;font-size:.88rem;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#1A6BFF}
+textarea{resize:vertical;min-height:100px}
+select option{background:#0D1117}
+.fsub{width:100%;background:#1A6BFF;color:#fff;border:none;border-radius:4px;padding:.9rem;font-size:.85rem;font-weight:700;text-transform:uppercase;cursor:pointer;margin-top:.4rem;font-family:Arial,sans-serif}
+.fsub:hover{background:#4D8FFF}
+
+footer{background:#0D1117;border-top:1px solid #1E2A3A;padding:2.5rem 5%}
+.fi{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fb{font-size:1.3rem;font-weight:900}.fb span{color:#1A6BFF}
+.fc{font-size:.78rem;color:#7A8AA0}
+.soc{display:flex;gap:.6rem}
+.sl2{width:36px;height:36px;background:#111720;border:1px solid #1E2A3A;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer}
+
+@media(max-width:800px){
+  .cards,.depos,.cg,.sg{grid-template-columns:1fr}
+  .hero-line{display:none}
+  .fr{grid-template-columns:1fr}
+  .fi{flex-direction:column;align-items:flex-start}
+  .nav a:not(.cta){display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">PP<span>.</span></div>
+  <nav class="nav">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Servicos</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#contato" class="cta">Comecar Agora</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-line"></div>
+  <div class="hero-c">
+    <div class="badge"><span class="dot"></span> Personal Trainer Certificado</div>
+    <h1>TRANSFORME<br>SEU <em>CORPO</em><br>E MENTE</h1>
+    <p class="sub">Treinamento personalizado de alta performance para quem quer resultados reais. Metodo comprovado, evolucao constante.</p>
+    <div class="btns">
+      <a href="#contato"><button class="btn-p">Quero Comecar</button></a>
+      <a href="#servicos"><button class="btn-g">Ver Servicos</button></a>
+    </div>
+    <div class="stats">
+      <div><div class="sn">200<span>+</span></div><div class="sl">Alunos</div></div>
+      <div><div class="sn">8<span>+</span></div><div class="sl">Anos</div></div>
+      <div><div class="sn">98<span>%</span></div><div class="sl">Satisfacao</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="sobre">
+  <div class="sg">
+    <div style="position:relative">
+      <div class="simg">&#128170;</div>
+      <div class="sbadge"><b>8+</b><small>Anos de Experiencia</small></div>
+    </div>
+    <div>
+      <div class="stag">Sobre Mim</div>
+      <h2>PEDRO PAULO TRAINER</h2>
+      <p class="sbio">Apaixonado por fitness e transformacao humana, sou Personal Trainer certificado pelo CREF com mais de 8 anos dedicados a ajudar pessoas a alcancarem seus objetivos.</p>
+      <p class="sbio">Acredito que cada corpo e unico e merece atencao individualizada. Nao existe formula magica, existe metodo, consistencia e parceria.</p>
+      <div class="creds">
+        <div class="cred">CREF Certificado - Educacao Fisica</div>
+        <div class="cred">Especializacao em Musculacao e Hipertrofia</div>
+        <div class="cred">Certificacao em Nutricao Esportiva</div>
+        <div class="cred">Atendimento Online e Presencial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="stag">Servicos</div>
+  <h2>ESCOLHA SEU PROGRAMA</h2>
+  <p class="sdesc" style="margin:0 auto">Programas para todos os niveis, do iniciante ao atleta avancado.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="ci">&#127939;</span>
+      <h3>Treino Funcional</h3>
+      <p>Exercicios que melhoram equilibrio, coordenacao e forca funcional. Ideal para qualidade de vida e saude.</p>
+      <div class="price">R$ 280 <small>/ mes</small></div>
+    </div>
+    <div class="card">
+      <span class="ci">&#128170;</span>
+      <h3>Hipertrofia e Forca</h3>
+      <p>Programa focado em ganho de massa muscular com periodizacao cientifica e acompanhamento nutricional.</p>
+      <div class="price">R$ 380 <small>/ mes</small></div>
+    </div>
+    <div class="card">
+      <span class="ci">&#127760;</span>
+      <h3>Assessoria Online</h3>
+      <p>Treino e dieta personalizados com acompanhamento semanal e suporte via app. Treine de qualquer lugar.</p>
+      <div class="price">R$ 220 <small>/ mes</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="stag">Resultados</div>
+  <h2>O QUE DIZEM MEUS ALUNOS</h2>
+  <div class="depos">
+    <div class="depo">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="dt">"Em 4 meses com o Pedro Paulo perdi 12kg e ganhei uma confianca que nao tinha ha anos. Metodo serio e resultados reais!"</p>
+      <div class="da"><div class="av">&#128105;</div><div><div class="dn">Ana Rodrigues</div><div class="dd">Perda de Peso - 4 meses</div></div></div>
+    </div>
+    <div class="depo">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="dt">"Nunca tive uma evolucao tao rapida. O Pedro entende meu corpo e meus limites. Ganhei 7kg de massa em 6 meses!"</p>
+      <div class="da"><div class="av">&#128104;</div><div><div class="dn">Marcos Oliveira</div><div class="dd">Hipertrofia - 6 meses</div></div></div>
+    </div>
+    <div class="depo">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="dt">"Assessoria online ha 1 ano e e incrivel. Treinos adaptados a minha rotina, suporte sempre disponivel. Vale cada centavo!"</p>
+      <div class="da"><div class="av">&#128105;</div><div><div class="dn">Carla Mendes</div><div class="dd">Online - 1 ano</div></div></div>
+    </div>
+  </div>
+  <div class="rbar">
+    <div class="ri"><div class="rn">200+</div><div class="rl">Alunos Ativos</div></div>
+    <div class="ri"><div class="rn">98%</div><div class="rl">Satisfacao</div></div>
+    <div class="ri"><div class="rn">500+</div><div class="rl">Transformacoes</div></div>
+    <div class="ri"><div class="rn">8+</div><div class="rl">Anos no Mercado</div></div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="stag">Contato</div>
+  <h2>VAMOS COMECAR SUA JORNADA</h2>
+  <div class="cg">
+    <div class="ci2">
+      <h3>Fale Comigo</h3>
+      <p>Pronto para transformar seu corpo? Entre em contato e vamos conversar. Primeira consulta gratuita!</p>
+      <div class="clinks">
+        <div class="cl"><div class="ic">&#128222;</div><span>(54) 99159-7470</span></div>
+        <div class="cl"><div class="ic">&#9993;</div><span>pedro@pedropaulotrainer.com.br</span></div>
+        <div class="cl"><div class="ic">&#128205;</div><span>Atendimento Presencial e Online</span></div>
+      </div>
+      <a href="https://wa.me/5554991597470?text=Ola%20Pedro!%20Quero%20saber%20mais%20sobre%20seus%20treinos." target="_blank">
+        <button class="wabtn">&#128172; Chamar no WhatsApp</button>
+      </a>
+    </div>
+    <div class="form">
+      <h3>Envie uma Mensagem</h3>
+      <div class="fr">
+        <div class="fg"><label>Nome</label><input type="text" placeholder="Seu nome"></div>
+        <div class="fg"><label>Telefone</label><input type="tel" placeholder="(54) 99999-9999"></div>
+      </div>
+      <div class="fg"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+      <div class="fg">
+        <label>Objetivo</label>
+        <select>
+          <option>Selecione seu objetivo</option>
+          <option>Perda de Peso</option>
+          <option>Ganho de Massa Muscular</option>
+          <option>Condicionamento Fisico</option>
+          <option>Saude e Bem-Estar</option>
+        </select>
+      </div>
+      <div class="fg"><label>Mensagem</label><textarea placeholder="Conte sobre seus objetivos..."></textarea></div>
+      <button class="fsub" onclick="alert('Mensagem enviada! Pedro Paulo entrara em contato em breve.')">Enviar Mensagem</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fi">
+    <div>
+      <div class="fb">PEDRO PAULO<span>.</span></div>
+      <div class="fc" style="margin-top:4px">Personal Trainer Certificado - CREF</div>
+    </div>
+    <div class="fc">2024 Pedro Paulo Trainer. Todos os direitos reservados.</div>
+    <div class="soc">
+      <div class="sl2">&#128247;</div>
+      <div class="sl2">&#9654;</div>
+      <div class="sl2">&#127925;</div>
+      <div class="sl2">&#128172;</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
